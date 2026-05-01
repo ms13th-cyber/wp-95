@@ -1,0 +1,155 @@
+@charset "utf-8";
+
+/**
+ * WP-95 Style Optimization
+ * Windows 95 UI reproduction for WordPress Admin
+ */
+
+/* 1. 全体ベースカラー設定：システムグレーの統一 */
+:root {
+	--wp95-body: #f0f0f1;         /* 標準のグレー */
+	--wp95-gray: #c0c0c0;         /* 標準のグレー */
+	--wp95-dark-gray: #808080;    /* シャドウ用グレー */
+	--wp95-more-gray: #606060;    /* シャドウ用グレー */
+	--wp95-navy: #000080;         /* アクティブな濃紺 */
+	--wp95-yellow: #ffff00;       /* ハイライト黄色 */
+	--wp95-white: #ffffff;
+	--wp95-black: #000000;
+}
+
+#adminmenuback,
+#adminmenu,
+#adminmenuwrap,
+#wpbody {
+	background-color: var(--wp95-gray) !important;
+}
+#wpbody {
+	background-color: var(--wp95-body) !important;
+}
+
+/* 管理バーをあえて「タスクバー」風のグレーに */
+/* ベース設定 */
+#wpadminbar {
+	background-color: var(--wp95-gray) !important;
+	border-bottom: 2px solid var(--wp95-white) !important;
+}
+
+/* 通常時の文字色 */
+#wpadminbar *,
+#wpadminbar .ab-item,
+#wpadminbar a.ab-item,
+#wpadminbar .ab-label {
+	color: var(--wp95-black) !important;
+}
+
+/* 【重要】マウスオーバー時の文字消え対策 */
+#wpadminbar .menupop:hover > .ab-item {
+	color: var(--wp95-white) !important;	/* 文字を白に強制反転 */
+}
+#wpadminbar .quicklinks .menupop.hover ul li .ab-item {
+	color: var(--wp95-white) !important;	/* 文字を白に強制反転 */
+}
+#wpadminbar .quicklinks .menupop.hover ul#wp-admin-bar-wp-logo-default li .ab-item {
+	color: var(--wp95-black) !important;	/* 文字を黒に強制反転 */
+}
+#wpadminbar .ab-item:hover,
+#wpadminbar .ab-item:focus,
+#wpadminbar li:hover a.ab-item,
+#wpadminbar li.hover .ab-item {
+	color: var(--wp95-black) !important;	/* 文字を黒に強制反転 */
+}
+
+/* マウスオーバー時にアイコン（WordPressロゴなど）も白くする */
+#wpadminbar .ab-item:hover:before,
+#wpadminbar li:hover .ab-icon:before,
+#wpadminbar li:hover .ab-item:before {
+	color: var(--wp95-white) !important;
+}
+
+#wpadminbar .hover .ab-item .display-name{
+	color: var(--wp95-yellow) !important;
+}
+#wpadminbar:not(.mobile) .ab-top-menu>li:hover>.ab-item .ab-label {
+	color: var(--wp95-yellow) !important;
+}
+
+/* サブメニュー（管理バーから垂れ下がるメニュー） */
+#wpadminbar .menupop .ab-sub-wrapper,
+#wpadminbar .shortlink-input {
+	background-color: var(--wp95-gray) !important;
+	border: 1px solid var(--wp95-more-gray) !important;
+	box-shadow: 2px 2px 0px var(--wp95-black) !important;
+}
+
+/* 2. メニューテキストの基本（アンチエイリアス無効化） */
+#adminmenu a,
+#adminmenu .wp-submenu a,
+#wpadminbar *,
+.wp-submenu-head {
+	color: var(--wp95-black) !important;
+	font-family: "MS UI Gothic", "Tahoma", sans-serif !important;
+	-webkit-font-smoothing: none !important;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+/* 3. メインメニュー項目の立体エフェクト（凸） */
+#adminmenu li.menu-top {
+	border-top: 2px solid var(--wp95-white) !important;
+	border-left: 2px solid var(--wp95-white) !important;
+	border-right: 2px solid var(--wp95-dark-gray) !important;
+	border-bottom: 2px solid var(--wp95-dark-gray) !important;
+	margin: 2px 4px !important;
+	background-color: var(--wp95-gray) !important;
+}
+
+/* 4. ホバー・アクティブ時の挙動（凹 & 濃紺背景） */
+#adminmenu li.menu-top:hover,
+#adminmenu li.menu-top.wp-menu-open,
+#adminmenu li.current a.menu-top,
+#adminmenu li.wp-has-current-submenu a.wp-has-current-submenu {
+	background-color: var(--wp95-navy) !important;
+	border-top: 2px solid var(--wp95-dark-gray) !important;
+	border-left: 2px solid var(--wp95-dark-gray) !important;
+	border-right: 2px solid var(--wp95-white) !important;
+	border-bottom: 2px solid var(--wp95-white) !important;
+}
+
+/* ホバー・アクティブ時の文字色反転（白） */
+#adminmenu li.menu-top:hover a,
+#adminmenu li.menu-top.wp-menu-open a,
+#adminmenu li.current a.menu-top,
+#adminmenu li.wp-has-current-submenu a.wp-has-current-submenu,
+#adminmenu li.menu-top:hover .wp-menu-image:before {
+	color: var(--wp95-white) !important;
+}
+
+/* 5. サブメニュー（展開部分）の最適化 */
+#adminmenu .wp-submenu,
+#adminmenu .wp-submenu-wrap {
+	background-color: var(--wp95-gray) !important;
+	border: 1px solid var(--wp95-dark-gray) !important;
+	box-shadow: 2px 2px 0px var(--wp95-black); /* ウィンドウの影 */
+}
+
+/* サブメニュー内のテキスト（基本は黒） */
+#adminmenu .wp-submenu a {
+	color: var(--wp95-black) !important;
+	padding: 4px 10px !important;
+}
+
+/* サブメニューのホバー（濃紺背景＋白文字） */
+#adminmenu .wp-submenu a:hover {
+	background-color: var(--wp95-navy) !important;
+	color: var(--wp95-white) !important;
+}
+
+/* 現在のページのサブメニュー項目（黄色で強調） */
+#adminmenu .wp-submenu li.current a {
+	color: var(--wp95-yellow) !important;
+	background-color: var(--wp95-dark-gray) !important;
+}
+
+/* 6. アイコンのドット感を出す調整 */
+#adminmenu .wp-menu-image img {
+	image-rendering: pixelated; /* ドットを強調 */
+}
