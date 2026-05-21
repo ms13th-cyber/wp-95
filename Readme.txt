@@ -2,9 +2,9 @@
 Contributors: masato shibuya(Image-box Co., Ltd.)
 Tags: admin, classic, windows95, ui, retro
 Requires at least: 5.0
-Tested up to: 6.9.4
+Tested up to: 7.0.0
 Requires PHP: 8.3.23
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,6 +52,9 @@ WP-95 は、現代のフラットなWordPress管理画面に、90年代のデス
 * フォントのレンダリングを美しく見せるために、高解像度ディスプレイでもあえて「カクついた」表示になるよう設定されています。
 
 == Changelog ==
+
+= 1.0.1 =
+* Wordpress7.0.0での動作確認。
 
 = 1.0.0 =
 * 初版リリース
